@@ -1,3 +1,0 @@
-# Ignore large data files
-processed_data/final_route_hourly_with_holidays_and_hourly_profiles.csv
-Static data/stop_times.txt
