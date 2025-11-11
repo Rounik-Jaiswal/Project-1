@@ -28,6 +28,14 @@ const redIcon = new L.Icon({
 function MapBoundsHandler({ route, routeGeometry }) {
   const map = useMap();
 
+  // Fix map size on mount
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      map.invalidateSize();
+    }, 100);
+    return () => clearTimeout(timer);
+  }, [map]);
+
   useEffect(() => {
     if (route && routeGeometry && routeGeometry.length > 0) {
       // Create bounds from route geometry
@@ -75,8 +83,14 @@ function MapView({ route }) {
     <MapContainer
       center={defaultPosition}
       zoom={11}
-      style={{ height: '100%', width: '100%', borderRadius: '16px' }}
+      style={{ height: '100%', width: '100%', borderRadius: '8px' }}
       zoomControl={true}
+      scrollWheelZoom={true}
+      whenReady={(map) => {
+        setTimeout(() => {
+          map.target.invalidateSize();
+        }, 100);
+      }}
     >
       <TileLayer
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

@@ -1,19 +1,22 @@
 .route-info-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
+  grid-auto-rows: 1fr;
+  gap: 0.5rem;
+  height: 100%;
 }
 
 .bento-box {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  padding: 1rem;
+  border-radius: 12px;
+  padding: 0.65rem;
   box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
   transition: all 0.3s ease;
   overflow: hidden;
   position: relative;
+  min-height: 0;
 }
 
 .bento-box::before {
@@ -40,8 +43,8 @@
 }
 
 .bento-icon {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+  margin-bottom: 0.3rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -50,8 +53,8 @@
 }
 
 .bento-icon svg {
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 1.4rem;
+  height: 1.4rem;
   display: block;
 }
 
@@ -61,12 +64,12 @@
 }
 
 .bento-content h3 {
-  font-size: 0.75rem;
+  font-size: 0.65rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: #a0aec0;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.3rem;
 }
 
 /* Route Box Specific Styles */
@@ -98,18 +101,18 @@
 }
 
 .metric-value {
-  font-size: 2rem;
+  font-size: 1.6rem;
   font-weight: 800;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  margin: 0.25rem 0;
+  margin: 0.15rem 0;
   line-height: 1;
 }
 
 .metric-label {
-  font-size: 0.75rem;
+  font-size: 0.65rem;
   color: #a0aec0;
   font-weight: 500;
 }
@@ -145,19 +148,15 @@
 }
 
 /* Info Box Styles */
-.info-box {
-  grid-column: span 2;
-}
-
 .info-box .bento-content {
   text-align: center;
 }
 
 .route-id {
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 700;
   color: #667eea;
-  margin: 0.25rem 0;
+  margin: 0.2rem 0;
   font-family: 'Courier New', monospace;
 }
 
@@ -173,7 +172,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
   text-align: center;
-  min-height: 200px;
+  height: 100%;
 }
 
 .empty-icon {
@@ -227,6 +226,24 @@
   animation: slideIn 0.4s ease-out 0.3s both;
 }
 
+.bento-box:nth-child(6) {
+  animation: slideIn 0.4s ease-out 0.35s both;
+}
+
+.bento-box:nth-child(7) {
+  animation: slideIn 0.4s ease-out 0.4s both;
+}
+
+.bento-box:nth-child(8) {
+  animation: slideIn 0.4s ease-out 0.45s both;
+}
+
+/* Period Box Styles */
+.period-box .metric-value {
+  background: none;
+  -webkit-text-fill-color: unset;
+}
+
 @keyframes slideIn {
   from {
     opacity: 0;
@@ -245,7 +262,6 @@
     gap: 0.5rem;
   }
 
-  .info-box,
   .status-box {
     grid-column: span 1;
   }

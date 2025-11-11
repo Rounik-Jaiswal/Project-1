@@ -38,9 +38,9 @@ Static data/stop_times.txt
 processed_data/final_route_hourly_with_holidays_and_hourly_profiles.csv
 
 # Ignore any data outputs
-*.csv
+# *.csv
 *.tsv
-*.json
+# *.json
 *.xlsx
 *.parquet
 
