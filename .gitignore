@@ -1,3 +1,64 @@
+# ============================
+# Python & VS Code Git Ignore
+# ============================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# VS Code settings
+.vscode/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Logs & system files
+*.log
+.DS_Store
+Thumbs.db
+
+# ============================
+# Project-specific ignores
+# ============================
+
 # Ignore large data files
-processed_data/final_route_hourly_with_holidays_and_hourly_profiles.csv
 Static data/stop_times.txt
+processed_data/final_route_hourly_with_holidays_and_hourly_profiles.csv
+
+# Ignore any data outputs
+*.csv
+*.tsv
+*.json
+*.xlsx
+*.parquet
+
+# Ignore model checkpoints or weights
+*.pt
+*.h5
+*.pkl
+*.joblib
+
+# Ignore temporary files
+*.tmp
+*.bak
+
+# ============================
+# Cache & metadata
+# ============================
+
+__pycache__/
+*.cache
+*.pyo
+*.pyd
